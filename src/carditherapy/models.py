@@ -39,6 +39,35 @@ class ArtifactRef(ContractModel):
         return None if value is None else value.lower()
 
 
+
+class DeliveryProcedureSpec(ContractModel):
+    """Descriptive delivery metadata; it does not imply device or payload validation."""
+
+    model_config = ConfigDict(extra="forbid")
+    platform_id: str | None = None
+    target_tissue: str
+    target_cell_population: str | None = None
+    imaging_guidance: list[str] = Field(default_factory=list)
+    distribution_model: Literal[
+        "site_resolved", "uniform", "diffuse", "not_characterized"
+    ] = "not_characterized"
+    injection_site_count: int | None = Field(default=None, ge=1)
+    injection_volume_ul: float | None = Field(default=None, gt=0)
+    injection_pressure_kpa: float | None = Field(default=None, gt=0)
+    tissue_coverage: dict[str, Any] = Field(default_factory=dict)
+    retention_profile: dict[str, Any] = Field(default_factory=dict)
+    payload_compatibility: dict[str, Any] = Field(default_factory=dict)
+    procedural_complications: list[str] = Field(default_factory=list)
+    manufacturing_and_reprocessing: dict[str, Any] = Field(default_factory=dict)
+    regulatory_events: list[dict[str, Any]] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def require_site_count_for_resolved_distribution(self):
+        if self.distribution_model == "site_resolved" and self.injection_site_count is None:
+            raise ValueError("site_resolved distribution requires injection_site_count")
+        return self
+
+
 class RegenerativeInterventionSpec(ContractModel):
     """Evidence- and calibration-gated description of a non-executable intervention."""
 
@@ -62,6 +91,7 @@ class RegenerativeInterventionSpec(ContractModel):
     dose: float = Field(gt=0)
     dose_unit: str
     route: str
+    delivery_procedure: DeliveryProcedureSpec | None = None
     source_maturity: Literal["preclinical", "clinical", "regulatory", "company_reported", "unknown"]
     source_record_ids: list[str] = Field(min_length=1)
     source_provenance: list[dict[str, Any]] = Field(min_length=1)
