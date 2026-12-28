@@ -3,6 +3,7 @@
 from .ablation_backend import GraphAblationBackend
 from .models import (
     ArtifactRef,
+    DeliveryProcedureSpec,
     Intervention,
     InterventionArm,
     InterventionOutcome,
@@ -20,6 +21,7 @@ __all__ = [
     "ArtifactRef",
     "CardiEPPacingBackend",
     "CardiTherapyService",
+    "DeliveryProcedureSpec",
     "GraphAblationBackend",
     "Intervention",
     "InterventionArm",
