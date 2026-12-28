@@ -197,3 +197,51 @@ def test_unregistered_regenerative_backend_fails_closed():
     )
     with pytest.raises(BackendUnavailable):
         CardiTherapyService().run(request)
+
+
+
+def test_delivery_procedure_retains_unknown_spatial_and_retention_data():
+    spec = RegenerativeInterventionSpec(
+        **base_spec(
+            delivery_procedure={
+                "platform_id": "delivery-platform-biocardia-helix-heart3d",
+                "target_tissue": "myocardium",
+                "imaging_guidance": ["Heart3D fusion imaging"],
+                "distribution_model": "not_characterized",
+                "tissue_coverage": {"status": "not_reported"},
+                "retention_profile": {"status": "not_reported"},
+                "payload_compatibility": {
+                    "status": "preclinical_use_reported",
+                    "payload_identity": "not_disclosed",
+                },
+                "procedural_complications": ["not reported"],
+            }
+        )
+    )
+    assert spec.delivery_procedure.distribution_model == "not_characterized"
+    assert spec.delivery_procedure.retention_profile["status"] == "not_reported"
+    assert spec.delivery_procedure.payload_compatibility["payload_identity"] == "not_disclosed"
+
+
+def test_site_resolved_delivery_requires_site_count():
+    with pytest.raises(ValidationError, match="requires injection_site_count"):
+        RegenerativeInterventionSpec(
+            **base_spec(
+                delivery_procedure={
+                    "target_tissue": "myocardium",
+                    "distribution_model": "site_resolved",
+                }
+            )
+        )
+
+
+def test_delivery_procedure_rejects_unrecognized_fields():
+    with pytest.raises(ValidationError, match="extra_forbidden"):
+        RegenerativeInterventionSpec(
+            **base_spec(
+                delivery_procedure={
+                    "target_tissue": "myocardium",
+                    "unreviewed_field": "must fail closed",
+                }
+            )
+        )
