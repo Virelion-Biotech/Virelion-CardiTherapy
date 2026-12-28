@@ -3,6 +3,7 @@
 from .ablation_backend import GraphAblationBackend
 from .models import (
     ArtifactRef,
+    DeliveryProcedureSpec,
     Intervention,
     InterventionArm,
     InterventionOutcome,
@@ -18,6 +19,7 @@ from .service import CardiTherapyService, ReadinessError
 __all__ = [
     "PACING_BACKEND_NAME",
     "ArtifactRef",
+    "DeliveryProcedureSpec",
     "CardiEPPacingBackend",
     "CardiTherapyService",
     "GraphAblationBackend",
