@@ -24,3 +24,22 @@ Model-supported endpoints are empty by default. Declaring any model-supported en
 ## Execution remains fail-closed
 
 No regenerative or vascular backend is registered by default. The existing `CardiTherapyService` only executes explicitly registered backends; a regenerative request without a registered backend continues to raise `BackendUnavailable`. These specs are descriptive contracts, not a therapy selector, recommendation engine or simulation of treatment efficacy.
+
+
+## Delivery procedure metadata
+
+A regenerative intervention may include an optional `delivery_procedure` object.
+It records a referenced delivery platform, target tissue/cell population, imaging
+guidance, distribution characterization, injection-site count, volume/pressure,
+coverage, retention, payload compatibility, procedural complications, device
+manufacturing/reprocessing and regulatory events.
+
+Unknown distribution and retention are represented explicitly as
+`not_characterized` / `not_reported`; they are never defaulted to a uniform
+myocardial exposure. A `site_resolved` description requires an explicit injection
+site count. Platform compatibility is programme-specific and does not imply
+that the device can deliver every payload.
+
+This remains descriptive metadata. No new regenerative execution backend is
+registered, and the delivery fields do not calibrate or validate a HeartTwin
+exposure model.
