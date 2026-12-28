@@ -199,7 +199,6 @@ def test_unregistered_regenerative_backend_fails_closed():
         CardiTherapyService().run(request)
 
 
-
 def test_delivery_procedure_retains_unknown_spatial_and_retention_data():
     spec = RegenerativeInterventionSpec(
         **base_spec(
