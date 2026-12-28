@@ -39,7 +39,6 @@ class ArtifactRef(ContractModel):
         return None if value is None else value.lower()
 
 
-
 class DeliveryProcedureSpec(ContractModel):
     """Descriptive delivery metadata; it does not imply device or payload validation."""
 
@@ -48,9 +47,9 @@ class DeliveryProcedureSpec(ContractModel):
     target_tissue: str
     target_cell_population: str | None = None
     imaging_guidance: list[str] = Field(default_factory=list)
-    distribution_model: Literal[
-        "site_resolved", "uniform", "diffuse", "not_characterized"
-    ] = "not_characterized"
+    distribution_model: Literal["site_resolved", "uniform", "diffuse", "not_characterized"] = (
+        "not_characterized"
+    )
     injection_site_count: int | None = Field(default=None, ge=1)
     injection_volume_ul: float | None = Field(default=None, gt=0)
     injection_pressure_kpa: float | None = Field(default=None, gt=0)
